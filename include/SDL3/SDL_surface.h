@@ -778,6 +778,38 @@ extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadJPG_IO(SDL_IOStream *src, bool
 extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadJPG(const char *file);
 
 /**
+ * Load a QOI image from a seekable SDL data stream.
+ *
+ * The new surface should be freed with SDL_DestroySurface(). Not doing so
+ * will result in a memory leak.
+ *
+ * \param src the data stream for the surface.
+ * \param closeio if true, calls SDL_CloseIO() on `src` before returning, even
+ *                in the case of an error.
+ * \returns a pointer to a new SDL_Surface structure or NULL on failure; call
+ *          SDL_GetError() for more information.
+ *
+ * \sa SDL_DestroySurface
+ * \sa SDL_LoadQOI
+ */
+extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadQOI_IO(SDL_IOStream *src, bool closeio);
+
+/**
+ * Load a QOI image from a file.
+ *
+ * The new surface should be freed with SDL_DestroySurface(). Not doing so
+ * will result in a memory leak.
+ *
+ * \param file the QOI file to load.
+ * \returns a pointer to a new SDL_Surface structure or NULL on failure; call
+ *          SDL_GetError() for more information.
+ *
+ * \sa SDL_DestroySurface
+ * \sa SDL_LoadQOI_IO
+ */
+extern SDL_DECLSPEC SDL_Surface * SDLCALL SDL_LoadQOI(const char *file);
+
+/**
  * Set the RLE acceleration hint for a surface.
  *
  * If RLE is enabled, color key and alpha blending blits are much faster, but

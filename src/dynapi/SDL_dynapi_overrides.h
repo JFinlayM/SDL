@@ -1317,3 +1317,5 @@
 #define SDL_HasSVE2 SDL_HasSVE2_REAL
 #define SDL_GamepadHasCapSense SDL_GamepadHasCapSense_REAL
 #define SDL_GetGamepadCapSense SDL_GetGamepadCapSense_REAL
+#define SDL_LoadQOI SDL_LoadQOI_REAL
+#define SDL_LoadQOI_IO SDL_LoadQOI_IO_REAL
